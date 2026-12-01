@@ -2592,6 +2592,92 @@ details p {
 }
 
 /* --------------------------------------------------------------------------
+   19b. Minimal Contact Page
+   -------------------------------------------------------------------------- */
+body.page-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+body.page-shell > main {
+  flex: 1 0 auto;
+}
+
+.contact-section {
+  padding: clamp(64px, 10vw, 112px) 0;
+  background: var(--accent-glow);
+}
+
+.contact-inner {
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+.contact-inner h1 {
+  font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+  margin-bottom: 18px;
+}
+
+.contact-description {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 1.06rem;
+  line-height: 1.7;
+}
+
+.contact-email-card {
+  margin-top: 28px;
+  padding: 20px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.contact-email-card:hover {
+  border-color: var(--primary-border);
+  box-shadow: var(--shadow-md);
+}
+
+.contact-email-label {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.contact-email-link {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 1.02rem;
+  font-weight: 650;
+  color: var(--text);
+  word-break: break-word;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.contact-email-link:hover {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 560px) {
+  body.page-shell {
+    padding-bottom: 0;
+  }
+
+  .contact-email-card {
+    padding: 18px 20px;
+  }
+}
+
+/* --------------------------------------------------------------------------
    20. Scroll Reveal & Hover Micro-Interactions
    -------------------------------------------------------------------------- */
 .reveal-on-scroll {
