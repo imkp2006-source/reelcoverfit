@@ -31,6 +31,7 @@
   <link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/>
   <link href="/assets/favicon.svg" rel="shortcut icon" type="image/svg+xml"/>
   <link href="/assets/apple-touch-icon.png" rel="apple-touch-icon"/>
+  <script>(function(){try{var t=localStorage.getItem("rcf_theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   <link href="style.css" rel="stylesheet"/>
   <script defer="" src="script.js"></script>
 
@@ -119,6 +120,10 @@
       </div>
 
       <div class="nav-actions">
+        <button aria-label="Switch to dark mode" aria-pressed="false" class="theme-toggle" data-track="theme_toggle_click" id="themeToggle" title="Switch to dark mode" type="button">
+          <svg aria-hidden="true" class="icon-moon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg aria-hidden="true" class="icon-sun" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
         <a class="btn btn-primary nav-cta" data-track="nav_cta_click" href="#tool">Start Creating</a>
         <button aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation menu" class="nav-toggle" id="navToggle" type="button">
           <span aria-hidden="true" class="nav-toggle-icon"></span>

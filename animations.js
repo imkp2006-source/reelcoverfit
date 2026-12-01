@@ -2,6 +2,77 @@
   "use strict";
 
   /* --------------------------------------------------------------------------
+     0. Light / Dark Theme Toggle
+     -------------------------------------------------------------------------- */
+  var THEME_STORAGE_KEY = "rcf_theme";
+
+  function getStoredTheme() {
+    try {
+      var saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+      return saved === "dark" || saved === "light" ? saved : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function getEffectiveTheme() {
+    var stored = getStoredTheme();
+    if (stored) return stored;
+    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      return "dark";
+    }
+    return "light";
+  }
+
+  function syncThemeUI(theme) {
+    var isDark = theme === "dark";
+    document.documentElement.setAttribute("data-theme", theme);
+
+    var themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute("content", isDark ? "#090d16" : "#7c3aed");
+    }
+
+    var toggle = document.getElementById("themeToggle");
+    if (toggle) {
+      var label = isDark ? "Switch to light mode" : "Switch to dark mode";
+      toggle.setAttribute("aria-label", label);
+      toggle.setAttribute("title", label);
+      toggle.setAttribute("aria-pressed", isDark ? "true" : "false");
+    }
+  }
+
+  function initThemeToggle() {
+    syncThemeUI(getEffectiveTheme());
+
+    var toggle = document.getElementById("themeToggle");
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        var current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        var next = current === "dark" ? "light" : "dark";
+        try {
+          window.localStorage.setItem(THEME_STORAGE_KEY, next);
+        } catch (e) {}
+        syncThemeUI(next);
+      });
+    }
+
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+      var onChange = function (event) {
+        if (!getStoredTheme()) {
+          syncThemeUI(event.matches ? "dark" : "light");
+        }
+      };
+      if (typeof mq.addEventListener === "function") {
+        mq.addEventListener("change", onChange);
+      } else if (typeof mq.addListener === "function") {
+        mq.addListener(onChange);
+      }
+    }
+  }
+
+  /* --------------------------------------------------------------------------
      1. Scroll Reveal Intersection Observer
      -------------------------------------------------------------------------- */
   function initScrollReveal() {
@@ -102,6 +173,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    initThemeToggle();
     initScrollReveal();
     initMobileNav();
     initClickTracking();

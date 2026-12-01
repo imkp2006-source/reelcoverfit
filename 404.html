@@ -24,6 +24,7 @@
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="shortcut icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <script>(function(){try{var t=localStorage.getItem("rcf_theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   <link rel="stylesheet" href="style.css" />
   <script defer src="animations.js"></script>
 </head>
@@ -42,6 +43,13 @@
         <a href="/why-instagram-reel-cover-cropped" data-track="nav_crop_fix_click">Crop Fix</a>
         <a href="/instagram-reel-thumbnail-safe-zone" data-track="nav_safe_zone_click">Safe Zone</a>
         <a href="/#faq" data-track="nav_faq_click">FAQ</a>
+      </div>
+
+      <div class="nav-actions">
+        <button aria-label="Switch to dark mode" aria-pressed="false" class="theme-toggle" data-track="theme_toggle_click" id="themeToggle" title="Switch to dark mode" type="button">
+          <svg aria-hidden="true" class="icon-moon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg aria-hidden="true" class="icon-sun" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
       </div>
     </nav>
   </header>
